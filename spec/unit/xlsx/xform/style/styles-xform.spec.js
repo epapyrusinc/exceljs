@@ -67,5 +67,16 @@ describe('StylesXform', () => {
 
       expect(xmlStream.xml).xml.to.equal(expectedXml);
     });
+
+    it('returns no style model when styles.xml has no cellXfs', async () => {
+      const stream = new PassThrough();
+      stream.end(
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"/>'
+      );
+      const stylesXform = new StylesXform();
+      await stylesXform.parseStream(stream);
+
+      expect(stylesXform.getStyleModel(0)).to.be.null();
+    });
   });
 });
