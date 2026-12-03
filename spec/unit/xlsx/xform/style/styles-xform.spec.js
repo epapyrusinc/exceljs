@@ -22,6 +22,16 @@ const expectations = [
   },
 ];
 
+async function parseStyles(xml) {
+  const stream = new PassThrough();
+  stream.end(
+    `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${xml}</styleSheet>`
+  );
+  const stylesXform = new StylesXform();
+  await stylesXform.parseStream(stream);
+  return stylesXform;
+}
+
 describe('StylesXform', () => {
   testXformHelper(expectations);
 
@@ -54,6 +64,18 @@ describe('StylesXform', () => {
         })
         .catch(reject);
     }));
+
+  it('returns no style model when styles.xml has no cellXfs', async () => {
+    expect((await parseStyles('')).getStyleModel(0)).to.be.null();
+  });
+
+  it('returns an empty style model when styles.xml has no fonts, fills or borders', async () => {
+    const stylesXform = await parseStyles(
+      '<cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>'
+    );
+
+    expect(stylesXform.getStyleModel(0)).to.deep.equal({});
+  });
 
   describe('As StyleManager', () => {
     it('Renders empty model', () => {
