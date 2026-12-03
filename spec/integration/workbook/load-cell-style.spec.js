@@ -72,4 +72,16 @@ describe('Workbook', () => {
       expect(a2.numFmt).to.be.undefined();
     });
   });
+
+  describe('Decimal font size (ECMA-376 Part 1 §18.4.11, sz is a double)', () => {
+    it('keeps the size of rich text runs with the streaming reader', async () => {
+      const workbook = new ExcelJS.Workbook();
+      workbook.addWorksheet('Sheet1').getCell('A1').value = {
+        richText: [{text: 'run', font: {size: 10.5}}],
+      };
+      const [cell] = await readColumnA(await workbook.xlsx.writeBuffer());
+
+      expect(cell.value.richText[0].font.size).to.equal(10.5);
+    });
+  });
 });
