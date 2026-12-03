@@ -16,8 +16,7 @@ const expectations = [
       family: 2,
       scheme: 'minor',
     },
-    xml:
-      '<font><b/><color rgb="FF00FF00"/><family val="2"/><scheme val="minor"/><sz val="14"/><name val="Calibri"/></font>',
+    xml: '<font><b/><color rgb="FF00FF00"/><family val="2"/><scheme val="minor"/><sz val="14"/><name val="Calibri"/></font>',
     get parsedModel() {
       return this.preparedModel;
     },
@@ -36,8 +35,19 @@ const expectations = [
       family: 2,
       scheme: 'minor',
     },
-    xml:
-      '<rPr><i/><color rgb="FF00FF00"/><family val="2"/><scheme val="minor"/><sz val="14"/><rFont val="Calibri"/></rPr>',
+    xml: '<rPr><i/><color rgb="FF00FF00"/><family val="2"/><scheme val="minor"/><sz val="14"/><rFont val="Calibri"/></rPr>',
+    get parsedModel() {
+      return this.preparedModel;
+    },
+    tests: ['render', 'renderIn', 'parse'],
+  },
+  {
+    title: 'decimal size (ECMA-376 Part 1 §18.4.11, sz is a double)',
+    create() {
+      return new FontXform();
+    },
+    preparedModel: {size: 10.5, name: 'Malgun Gothic'},
+    xml: '<font><sz val="10.5"/><name val="Malgun Gothic"/></font>',
     get parsedModel() {
       return this.preparedModel;
     },

@@ -42,6 +42,15 @@ const expectations = [
     xml: '',
     tests: ['render', 'renderIn'],
   },
+  {
+    title: 'null',
+    create() {
+      return new FloatXform({tag: 'float', attr: 'val'});
+    },
+    preparedModel: null,
+    xml: '',
+    tests: ['render', 'renderIn'],
+  },
 ];
 
 describe('FloatXform', () => {
