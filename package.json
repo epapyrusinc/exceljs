@@ -102,11 +102,10 @@
     "archiver": "^7.0.1",
     "dayjs": "^1.8.34",
     "fast-csv": "^4.3.1",
-    "jszip": "^3.10.1",
+    "jszip": "^3.10.2",
     "readable-stream": "^3.6.0",
     "saxes": "^6.0.0",
-    "tmp": "^0.2.0",
-    "unzipper": "^0.10.11",
+    "unzipper": "^0.12.5",
     "uuid": "^8.3.0"
   },
   "devDependencies": {
