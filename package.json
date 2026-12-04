@@ -13,7 +13,7 @@
     "url": "https://github.com/epapyrusinc/exceljs.git"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.0.0"
   },
   "main": "./excel.js",
   "browser": "./dist/exceljs.min.js",
@@ -99,19 +99,19 @@
     "temporary-fork"
   ],
   "dependencies": {
-    "archiver": "^7.0.1",
+    "@zip.js/zip.js": "^2.25.1",
     "dayjs": "^1.8.34",
     "fast-csv": "^4.3.1",
     "jszip": "^3.10.2",
     "readable-stream": "^3.6.0",
     "saxes": "^6.0.0",
-    "unzipper": "^0.12.5",
     "uuid": "^8.3.0"
   },
   "devDependencies": {
     "@babel/cli": "^7.10.5",
     "@babel/core": "^7.11.4",
     "@babel/preset-env": "^7.11.0",
+    "@playwright/test": "^1",
     "@types/chai": "^4.2.12",
     "@types/mocha": "^8.0.3",
     "@types/node": "^14.11.2",
@@ -133,7 +133,6 @@
     "grunt-babel": "^8.0.0",
     "grunt-browserify": "^6.0.0",
     "grunt-contrib-copy": "^1.0.0",
-    "@playwright/test": "^1",
     "grunt-exorcise": "^2.1.1",
     "grunt-terser": "^1.0.0",
     "husky": "^4.3.0",

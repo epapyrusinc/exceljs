@@ -2122,11 +2122,8 @@ export namespace stream {
 		}
 
 		interface ArchiverZipOptions {
-			comment: string;
-			forceLocalTime: boolean;
-			forceZip64: boolean;
 			store: boolean;
-			zlib: Partial<ZlibOptions>;
+			zlib: Partial<Pick<ZlibOptions, 'level'>>;
 		}
 
 		interface ZlibOptions {
