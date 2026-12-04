@@ -2122,31 +2122,8 @@ export namespace stream {
 		}
 
 		interface ArchiverZipOptions {
-			comment: string;
-			forceLocalTime: boolean;
-			forceZip64: boolean;
 			store: boolean;
-			zlib: Partial<ZlibOptions>;
-		}
-
-		interface ZlibOptions {
-			/**
-			 * @default constants.Z_NO_FLUSH
-			 */
-			flush: number;
-			/**
-			 * @default constants.Z_FINISH
-			 */
-			finishFlush: number;
-			/**
-			 * @default 16*1024
-			 */
-			chunkSize: number;
-			windowBits: number;
-			level: number; // compression only
-			memLevel: number; // compression only
-			strategy: number; // compression only
-			dictionary: Buffer | NodeJS.TypedArray | DataView | ArrayBuffer; // deflate/inflate only, empty dictionary by default
+			zlib: {level?: number};
 		}
 
 		interface WorkbookStreamWriterOptions extends WorkbookWriterOptions {

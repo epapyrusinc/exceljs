@@ -1,4 +1,5 @@
 const fs = require('fs');
+const {Writable} = require('stream');
 const {promisify} = require('util');
 
 const testUtils = require('../../utils/index');
@@ -613,5 +614,55 @@ describe('WorkbookWriter', () => {
         expect(rule.style.numFmt.formatCode).to.be.a('string');
       });
     });
+  });
+  it('writes to an in-memory stream when no stream or filename is given', async () => {
+    const writer = new ExcelJS.stream.xlsx.WorkbookWriter();
+    writer.addWorksheet('data').addRow([1, 'text']).commit();
+    await writer.commit();
+
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(writer.stream.read());
+
+    expect(
+      workbook.getWorksheet('data').getRow(1).values.slice(1)
+    ).to.deep.equal([1, 'text']);
+  });
+
+  it('rejects commit when an image file is missing', async () => {
+    const writer = new ExcelJS.stream.xlsx.WorkbookWriter({
+      filename: TEST_XLSX_FILE_NAME,
+    });
+    writer.addImage({
+      filename: './spec/integration/data/missing.png',
+      extension: 'png',
+    });
+    writer.addWorksheet('data').addRow([1]).commit();
+
+    const error = await writer.commit().catch(e => e);
+
+    expect(error).to.have.property('code', 'ENOENT');
+  });
+
+  it('rejects commit without an unhandled rejection when the output fails', async () => {
+    const output = new Writable({
+      write(chunk, encoding, callback) {
+        // xl/workbook.xml is the last entry appended before finalize
+        callback(
+          chunk.includes('xl/workbook.xml') ? new Error('output closed') : null
+        );
+      },
+    });
+    const writer = new ExcelJS.stream.xlsx.WorkbookWriter({stream: output});
+    writer.addWorksheet('data').addRow([1]).commit();
+    const unhandled = [];
+    const onUnhandled = reason => unhandled.push(reason);
+    process.on('unhandledRejection', onUnhandled);
+
+    const error = await writer.commit().catch(e => e);
+    await new Promise(resolve => setImmediate(resolve));
+    process.off('unhandledRejection', onUnhandled);
+
+    expect(error).to.have.property('message', 'output closed');
+    expect(unhandled).to.be.empty();
   });
 });
