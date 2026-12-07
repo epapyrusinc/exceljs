@@ -3,6 +3,19 @@
 
 All notable changes since `0617362` are documented here.
 
+## 4.4.0-rc.5 (2026-12-07)
+
+### Changed
+- Loaded cells without a style index now return the `font`, `fill` and `border` of `cellXfs[0]`, so checks such as `if (cell.fill)` are true for them (`00bbaac`)
+- refactor(stream): replace unzipper and archiver with zip.js (`1194942`)
+- chore(deps): drop unused tmp and apply npm audit fixes (`c70f673`)
+
+### Fixed
+- test(typescript): fix test:typescript script and stream spec (`bf8f5ad`)
+- fix: read font size as a decimal (`add6ee4`)
+- fix: apply cellXfs[0] to cells without a style index (`00bbaac`)
+- fix: preserve non-numeric excel date values (`149dbb9`)
+
 ## 4.4.0-rc.4 (2026-04-08)
 
 ### Changed
