@@ -1,5 +1,6 @@
 import 'regenerator-runtime/runtime';
 
+import { PassThrough } from 'stream';
 import { expect } from 'chai';
 import ExcelJS from '../../index';
 
@@ -23,19 +24,11 @@ describe('typescript', () => {
     const ws = wb.addWorksheet('blort');
     ws.getCell('A1').value = 7;
 
+    const stream = new PassThrough();
     const wb2 = new ExcelJS.Workbook();
-    const stream = wb2.xlsx.createInputStream();
-    await wb.xlsx.write(stream);
-    stream.end();
+    await Promise.all([wb2.xlsx.read(stream), wb.xlsx.write(stream).then(() => stream.end())]);
 
-    await new Promise((resolve, reject) => {
-      stream.on('done', () => {
-        const ws2 = wb2.getWorksheet('blort');
-        expect(ws2.getCell('A1').value).to.equal(7);
-        resolve();
-      });
-      stream.on('error', reject);
-    })
+    expect(wb2.getWorksheet('blort').getCell('A1').value).to.equal(7);
   });
 
   it('exposes loaded column style ids in typings', async () => {
